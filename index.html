@@ -6,68 +6,104 @@
 <title>Анн Бьюти — Салон красоты | Балашиха, ул. Дмитриева, 6</title>
 <link href="https://googleapis.com" rel="stylesheet">
 <style>
-:root { --bg: #faf2f7; --white: #ffffff; --text: #2b1d28; --muted: #786271; --accent: #c45b90; --accent-dark: #9c3d6d; --lilac: #8854b0; }
-* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Montserrat', 'Segoe UI', sans-serif; }
-body { background: radial-gradient(circle at top right, #f5e1ee 0%, #faf2f7 45%, #f3e8fa 100%); color: var(--text); line-height: 1.6; }
-header { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); padding: 14px 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid rgba(196, 91, 144, 0.15); }
-.logo { display: inline-flex; flex-direction: column; text-decoration: none; }
-.logo-main { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 29px; font-weight: 700; color: var(--text); letter-spacing: 0.8px; line-height: 1; display: flex; align-items: center; gap: 6px; }
-.logo-spark { color: var(--accent); font-size: 16px; }
-.logo-main span { font-style: italic; background: linear-gradient(135deg, #c45b90, #8854b0); -webkit-background-clip: text; -webkit-text-fill-color: transparent; padding-right: 2px; }
-.logo-sub { font-size: 9px; text-transform: uppercase; letter-spacing: 3.2px; color: var(--muted); margin-top: 3px; font-weight: 600; }
-.btn-top { background: linear-gradient(135deg, #c45b90, #8854b0); color: #fff; border: none; padding: 10px 20px; border-radius: 12px; font-weight: 600; cursor: pointer; font-size: 14px; box-shadow: 0 4px 12px rgba(196, 91, 144, 0.25); transition: 0.2s; }
-.btn-top:hover { transform: translateY(-1px); opacity: 0.92; }
-.hero { padding: 75px 5%; text-align: center; background: radial-gradient(circle at center, rgba(255,255,255,0.8) 0%, rgba(246, 226, 240, 0.5) 100%); border-bottom: 1px solid rgba(196, 91, 144, 0.12); }
-.badge { display: inline-block; background: rgba(255, 255, 255, 0.9); color: var(--lilac); padding: 7px 18px; border-radius: 30px; font-size: 13px; font-weight: 600; margin-bottom: 18px; border: 1px solid rgba(136, 84, 176, 0.2); box-shadow: 0 4px 12px rgba(136, 84, 176, 0.08); }
-.hero h1 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 46px; font-weight: 700; max-width: 740px; margin: 0 auto 14px; color: var(--text); line-height: 1.15; }
-.hero p { color: var(--muted); max-width: 600px; margin: 0 auto 30px; font-size: 15px; }
+:root { --bg: #fcf5f9; --white: #ffffff; --text: #241721; --muted: #735c6c; --accent: #c8528e; --accent-dark: #9e366b; --lilac: #824db0; }
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Manrope', sans-serif; }
+html { scroll-behavior: smooth; }
+body { background: #fcf5f9; color: var(--text); line-height: 1.6; overflow-x: hidden; position: relative; }
+
+/* Живой переливающийся фон */
+.bg-glow { position: fixed; width: 450px; height: 450px; border-radius: 50%; filter: blur(95px); z-index: -1; opacity: 0.45; animation: floatGlow 9s ease-in-out infinite alternate; pointer-events: none; }
+.glow-1 { top: -100px; right: -80px; background: #f2bfe0; }
+.glow-2 { bottom: 5%; left: -120px; background: #dcc2f5; animation-delay: 3s; }
+@keyframes floatGlow { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(-35px, 40px) scale(1.12); } }
+
+/* Шапка */
+header { background: rgba(255, 255, 255, 0.82); backdrop-filter: blur(14px); padding: 14px 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid rgba(200, 82, 142, 0.14); }
+
+/* Современный дизайнерский логотип */
+.logo { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; }
+.logo-mark { width: 38px; height: 38px; border-radius: 12px; background: linear-gradient(135deg, #c8528e, #824db0); color: #fff; display: flex; align-items: center; justify-content: center; font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: 16px; box-shadow: 0 4px 12px rgba(200, 82, 142, 0.3); transition: 0.3s; }
+.logo:hover .logo-mark { transform: rotate(-8deg) scale(1.06); }
+.logo-wrap { display: flex; flex-direction: column; }
+.logo-main { font-family: 'Unbounded', sans-serif; font-size: 18px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; line-height: 1.1; }
+.logo-main span { background: linear-gradient(135deg, #c8528e, #824db0); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.logo-sub { font-size: 10px; text-transform: uppercase; letter-spacing: 2.2px; color: var(--muted); margin-top: 2px; font-weight: 700; }
+
+/* Кнопки с бликом */
+.btn-top, .btn-main { background: linear-gradient(135deg, #c8528e, #824db0); color: #fff; border: none; font-weight: 700; cursor: pointer; position: relative; overflow: hidden; transition: transform 0.25s, box-shadow 0.25s; }
+.btn-top { padding: 10px 20px; border-radius: 12px; font-size: 13px; box-shadow: 0 4px 14px rgba(200, 82, 142, 0.25); }
+.btn-main { padding: 14px 30px; border-radius: 14px; font-size: 15px; box-shadow: 0 8px 22px rgba(200, 82, 142, 0.3); }
+.btn-top:hover, .btn-main:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(200, 82, 142, 0.4); }
+.btn-main::after { content: ""; position: absolute; top: 0; left: -100%; width: 60%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent); transform: skewX(-20deg); animation: shine 4s infinite; }
+@keyframes shine { 0%, 75% { left: -100%; } 100% { left: 160%; } }
+
+.btn-outline { background: rgba(255, 255, 255, 0.9); color: var(--accent-dark); border: 1px solid rgba(200, 82, 142, 0.3); padding: 13px 26px; border-radius: 14px; font-weight: 700; text-decoration: none; font-size: 15px; transition: 0.25s; }
+.btn-outline:hover { background: #fff; transform: translateY(-2px); border-color: var(--accent); }
+
+/* Первый экран */
+.hero { padding: 80px 5% 65px; text-align: center; }
+.badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(255, 255, 255, 0.92); color: var(--lilac); padding: 8px 18px; border-radius: 30px; font-size: 13px; font-weight: 700; margin-bottom: 20px; border: 1px solid rgba(130, 77, 176, 0.2); box-shadow: 0 6px 16px rgba(130, 77, 176, 0.08); }
+.pulse-dot { width: 8px; height: 8px; background: #22c55e; border-radius: 50%; box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); animation: pulse 2s infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6); } 70% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); } 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); } }
+
+.hero h1 { font-family: 'Unbounded', sans-serif; font-size: 36px; font-weight: 700; max-width: 780px; margin: 0 auto 16px; color: var(--text); line-height: 1.25; letter-spacing: -0.5px; }
+.hero p { color: var(--muted); max-width: 600px; margin: 0 auto 32px; font-size: 16px; font-weight: 500; }
 .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
-.btn-outline { background: rgba(255, 255, 255, 0.85); color: var(--accent-dark); border: 1px solid rgba(196, 91, 144, 0.3); padding: 12px 26px; border-radius: 12px; font-weight: 600; text-decoration: none; font-size: 15px; transition: 0.2s; }
-.btn-outline:hover { background: #fff; }
-.btn-main { background: linear-gradient(135deg, #c45b90, #8854b0); color: #fff; border: none; padding: 13px 28px; border-radius: 12px; font-weight: 600; cursor: pointer; font-size: 15px; text-decoration: none; box-shadow: 0 8px 20px rgba(196, 91, 144, 0.28); transition: 0.2s; }
-.btn-main:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(196, 91, 144, 0.35); }
-.section { padding: 60px 5%; max-width: 1080px; margin: 0 auto; }
-.sec-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 36px; font-weight: 700; margin-bottom: 8px; text-align: center; }
-.sec-sub { color: var(--muted); text-align: center; margin-bottom: 36px; font-size: 15px; }
 
-/* Стильные карточки прайса с акцентной шапкой и объёмом */
+/* Секции и анимация появления */
+.section { padding: 55px 5%; max-width: 1080px; margin: 0 auto; }
+.reveal { opacity: 0; transform: translateY(28px); transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.sec-title { font-family: 'Unbounded', sans-serif; font-size: 28px; font-weight: 700; margin-bottom: 10px; text-align: center; letter-spacing: -0.4px; }
+.sec-sub { color: var(--muted); text-align: center; margin-bottom: 36px; font-size: 15px; font-weight: 500; }
+
+/* Карточки прайса */
 .price-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
-.price-card { background: linear-gradient(160deg, rgba(255,255,255,0.96) 0%, rgba(252,243,249,0.92) 100%); padding: 26px; border-radius: 22px; border: 1px solid rgba(196, 91, 144, 0.18); box-shadow: 0 12px 30px rgba(136, 84, 176, 0.07); position: relative; overflow: hidden; transition: 0.25s; }
-.price-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 5px; background: linear-gradient(90deg, #c45b90, #8854b0); }
-.price-card:hover { transform: translateY(-4px); box-shadow: 0 16px 36px rgba(196, 91, 144, 0.14); }
-.price-card h3 { font-family: 'Cormorant Garamond', Georgia, serif; color: var(--text); font-size: 24px; font-weight: 700; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid rgba(196, 91, 144, 0.15); display: flex; align-items: center; gap: 8px; }
-.p-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 8px; border-radius: 8px; font-size: 14px; transition: 0.15s; }
-.p-row:hover { background: rgba(196, 91, 144, 0.06); }
-.p-val { font-weight: 700; white-space: nowrap; color: var(--accent-dark); background: rgba(196, 91, 144, 0.1); padding: 3px 10px; border-radius: 20px; font-size: 13px; }
+.price-card { background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(8px); padding: 26px; border-radius: 22px; border: 1px solid rgba(200, 82, 142, 0.16); box-shadow: 0 12px 30px rgba(130, 77, 176, 0.06); position: relative; overflow: hidden; transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s; }
+.price-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 5px; background: linear-gradient(90deg, #c8528e, #824db0); }
+.price-card:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(200, 82, 142, 0.15); border-color: rgba(200, 82, 142, 0.4); }
+.price-card h3 { font-family: 'Unbounded', sans-serif; color: var(--text); font-size: 17px; font-weight: 600; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid rgba(200, 82, 142, 0.14); }
+.p-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 8px; border-radius: 10px; font-size: 14px; font-weight: 500; transition: 0.2s; }
+.p-row:hover { background: rgba(200, 82, 142, 0.07); transform: translateX(4px); }
+.p-val { font-weight: 700; white-space: nowrap; color: var(--accent-dark); background: rgba(200, 82, 142, 0.1); padding: 4px 11px; border-radius: 20px; font-size: 13px; }
 
-/* Эстетичные карточки преимуществ */
+/* Карточки преимуществ */
 .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin-top: 24px; }
-.f-box { background: linear-gradient(145deg, #ffffff 0%, #f9eef6 100%); padding: 24px 20px; border-radius: 20px; border: 1px solid rgba(136, 84, 176, 0.16); text-align: center; box-shadow: 0 8px 22px rgba(136, 84, 176, 0.05); transition: 0.2s; }
-.f-box:hover { transform: translateY(-3px); border-color: rgba(196, 91, 144, 0.35); }
-.f-icon { width: 46px; height: 46px; margin: 0 auto 12px; border-radius: 14px; background: linear-gradient(135deg, rgba(196,91,144,0.15), rgba(136,84,176,0.15)); display: flex; align-items: center; justify-content: center; font-size: 20px; }
-.f-box h4 { margin-bottom: 6px; font-size: 16px; color: var(--text); }
+.f-box { background: rgba(255, 255, 255, 0.9); padding: 24px 20px; border-radius: 20px; border: 1px solid rgba(130, 77, 176, 0.15); text-align: center; box-shadow: 0 8px 22px rgba(130, 77, 176, 0.05); transition: 0.3s; }
+.f-box:hover { transform: translateY(-5px) scale(1.02); border-color: var(--accent); }
+.f-icon { width: 48px; height: 48px; margin: 0 auto 14px; border-radius: 14px; background: linear-gradient(135deg, rgba(200,82,142,0.14), rgba(130,77,176,0.14)); display: flex; align-items: center; justify-content: center; font-size: 22px; transition: 0.3s; }
+.f-box:hover .f-icon { transform: rotate(8deg) scale(1.1); }
+.f-box h4 { margin-bottom: 6px; font-size: 16px; font-weight: 700; color: var(--text); }
 .f-box p { font-size: 13px; color: var(--muted); }
+@media (max-width: 640px) { .hero h1 { font-size: 26px; } .sec-title { font-size: 22px; } }
 </style>
 </head>
 <body>
+<div class="bg-glow glow-1"></div>
+<div class="bg-glow glow-2"></div>
+
 <header>
 <a href="#" class="logo">
-    <div class="logo-main"><span class="logo-spark">✦</span> Анн <span>Бьюти</span></div>
-    <span class="logo-sub">studio & beauty</span>
+    <div class="logo-mark">АБ</div>
+    <div class="logo-wrap">
+        <div class="logo-main">Анн <span>Бьюти</span></div>
+        <span class="logo-sub">beauty studio</span>
+    </div>
 </a>
-<div style="font-size:13px; color:#786271;">Балашиха, ул. Дмитриева, 6 • 10:00–20:00</div>
+<div style="font-size:13px; color:#735c6c; font-weight:600;">Балашиха, ул. Дмитриева, 6 • 10:00–20:00</div>
 <button class="btn-top" onclick="openModal('Запись в салон')">Записаться</button>
 </header>
+
 <div class="hero">
-<div class="badge">★ Рейтинг 4.8 на Яндекс.Картах • Алексеевская роща</div>
-<h1>Уютный салон красоты рядом с домом в Алексеевской роще</h1>
+<div class="badge"><span class="pulse-dot"></span> Открыты сейчас • Рейтинг 4.8 на Яндекс.Картах</div>
+<h1>Современная студия красоты в Алексеевской роще</h1>
 <p>Стрижки и окрашивание, маникюр с укреплением, оформление бровей и ресниц. Работаем ежедневно с 10:00 до 20:00 — можно приходить с детьми и питомцами.</p>
 <div class="hero-btns">
 <button class="btn-main" onclick="openModal('Онлайн-запись')">Записаться к мастеру</button>
 <a href="#prices" class="btn-outline">Посмотреть прайс</a>
 </div>
 </div>
-<div class="section" id="prices">
+<div class="section reveal" id="prices">
 <h2 class="sec-title">Услуги и реальные цены</h2>
 <p class="sec-sub">Честный прайс без скрытых доплат — выберите услугу и запишитесь на удобное время</p>
 <div class="price-grid">
@@ -96,8 +132,9 @@ header { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); pad
 </div>
 </div>
 </div>
-<div class="section" style="padding-top:10px;">
-<h2 class="sec-title">Почему выбирают «Анн Бьюти»</h2>
+
+<div class="section reveal" style="padding-top:10px;">
+<h2 class="sec-title">Почему выбирают нас</h2>
 <p class="sec-sub">Создаём атмосферу, в которую хочется возвращаться снова</p>
 <div class="features">
 <div class="f-box"><div class="f-icon">🌸</div><h4>Опытные мастера</h4><p>Внимательный подход к каждому гостю и точное попадание в желаемый образ.</p></div>
@@ -106,37 +143,41 @@ header { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); pad
 <div class="f-box"><div class="f-icon">🛡️</div><h4>Стерильность 100%</h4><p>Строгое соблюдение норм СанПиН, одноразовые расходники и крафт-пакеты.</p></div>
 </div>
 </div>
-<div class="section" style="padding-top:10px;">
-<div style="background:linear-gradient(135deg, rgba(255,255,255,0.95), rgba(244,226,245,0.95)); padding:36px 24px; border-radius:24px; border:1px solid rgba(196,91,144,0.22); text-align:center; box-shadow: 0 12px 32px rgba(136,84,176,0.08);">
-<h2 style="font-family:'Cormorant Garamond', Georgia, serif; font-size:34px; margin-bottom:10px;">Ждём вас в «Анн Бьюти»</h2>
-<p style="color:#786271; margin-bottom:16px;">г. Балашиха, кв-л Алексеевская роща, ул. Дмитриева, 6 • Ежедневно с 10:00 до 20:00</p>
-<p style="font-weight:700; font-size:18px; margin-bottom:20px; color:#9c3d6d;">📞 +7 (916) 384-42-74  •  +7 (977) 658-84-97</p>
+
+<div class="section reveal" style="padding-top:10px;">
+<div style="background:linear-gradient(135deg, rgba(255,255,255,0.95), rgba(244,226,245,0.95)); padding:38px 24px; border-radius:26px; border:1px solid rgba(200,82,142,0.22); text-align:center; box-shadow: 0 14px 36px rgba(130,77,176,0.09);">
+<h2 style="font-family:'Unbounded', sans-serif; font-size:26px; margin-bottom:10px;">Ждём вас в «Анн Бьюти»</h2>
+<p style="color:#735c6c; margin-bottom:16px; font-weight:500;">г. Балашиха, кв-л Алексеевская роща, ул. Дмитриева, 6 • Ежедневно с 10:00 до 20:00</p>
+<p style="font-weight:800; font-size:18px; margin-bottom:22px; color:#9e366b;">📞 +7 (916) 384-42-74  •  +7 (977) 658-84-97</p>
 <button class="btn-main" onclick="openModal('Запись со страницы контактов')">Оставить заявку на звонок</button>
 </div>
 </div>
-<footer style="text-align:center; padding:26px; color:#786271; font-size:12px; border-top:1px solid rgba(196,91,144,0.12);">
+
+<footer style="text-align:center; padding:26px; color:#735c6c; font-size:12px; border-top:1px solid rgba(200,82,142,0.12);">
 © 2026 Салон красоты «Анн Бьюти» • Балашиха, ул. Дмитриева, 6 • Демо-макет сайта
 </footer>
-<div id="modal" style="display:none; position:fixed; inset:0; background:rgba(43, 29, 40, 0.65); backdrop-filter:blur(4px); z-index:200; justify-content:center; align-items:center; padding:20px;">
-<div style="background:linear-gradient(160deg, #ffffff, #fcf4f9); padding:28px; border-radius:22px; width:100%; max-width:400px; border:1px solid rgba(196,91,144,0.25); box-shadow:0 20px 40px rgba(0,0,0,0.2);">
+
+<div id="modal" style="display:none; position:fixed; inset:0; background:rgba(36, 23, 33, 0.65); backdrop-filter:blur(6px); z-index:200; justify-content:center; align-items:center; padding:20px;">
+<div style="background:linear-gradient(160deg, #ffffff, #fcf4f9); padding:28px; border-radius:24px; width:100%; max-width:400px; border:1px solid rgba(200,82,142,0.25); box-shadow:0 20px 45px rgba(0,0,0,0.22);">
 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
-<h3 id="m-title" style="font-family:'Cormorant Garamond', Georgia, serif; font-size:26px; color:#9c3d6d;">Запись в салон</h3>
-<button onclick="closeModal()" style="background:none; border:none; font-size:24px; cursor:pointer; color:#786271;">×</button>
+<h3 id="m-title" style="font-family:'Unbounded', sans-serif; font-size:18px; color:#9e366b;">Запись в салон</h3>
+<button onclick="closeModal()" style="background:none; border:none; font-size:24px; cursor:pointer; color:#735c6c;">×</button>
 </div>
-<input type="text" id="u-name" placeholder="Ваше имя" style="width:100%; padding:12px; margin-bottom:10px; border:1px solid #e6d2df; border-radius:10px; background:#fff;">
-<input type="tel" id="u-phone" placeholder="Ваш телефон (+7...)" style="width:100%; padding:12px; margin-bottom:10px; border:1px solid #e6d2df; border-radius:10px; background:#fff;">
-<select id="u-service" style="width:100%; padding:12px; margin-bottom:14px; border:1px solid #e6d2df; border-radius:10px; background:#fff;">
+<input type="text" id="u-name" placeholder="Ваше имя" style="width:100%; padding:12px; margin-bottom:10px; border:1px solid #e6d2df; border-radius:12px; background:#fff;">
+<input type="tel" id="u-phone" placeholder="Ваш телефон (+7...)" style="width:100%; padding:12px; margin-bottom:10px; border:1px solid #e6d2df; border-radius:12px; background:#fff;">
+<select id="u-service" style="width:100%; padding:12px; margin-bottom:14px; border:1px solid #e6d2df; border-radius:12px; background:#fff;">
 <option>Маникюр / покрытие</option>
 <option>Женская стрижка / окрашивание</option>
 <option>Мужская стрижка</option>
 <option>Брови / ресницы</option>
 </select>
-<label style="font-size:11px; color:#786271; display:block; margin-bottom:16px;">
+<label style="font-size:11px; color:#735c6c; display:block; margin-bottom:16px;">
 <input type="checkbox" checked> Согласен на обработку персональных данных (152-ФЗ)
 </label>
 <button class="btn-main" style="width:100%;" onclick="sendForm()">Записаться</button>
 </div>
 </div>
+
 <script>
 function openModal(t) { document.getElementById('m-title').innerText = t; document.getElementById('modal').style.display = 'flex'; }
 function closeModal() { document.getElementById('modal').style.display = 'none'; }
@@ -148,6 +189,11 @@ function sendForm() {
   alert('Спасибо, ' + n + '! Вы записаны на услугу «' + s + '». Администратор «Анн Бьюти» свяжется с вами по номеру ' + p);
   closeModal();
 }
+// Плавное появление блоков при прокрутке
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 </script>
 </body>
 </html>
