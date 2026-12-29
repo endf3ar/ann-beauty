@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Анн Бьюти — Салон красоты | Балашиха, ул. Дмитриева, 6</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+:root { --bg: #fdf7fa; --white: #ffffff; --text: #2e202b; --muted: #7d6876; --accent: #c45b90; --accent-dark: #9e3f70; --soft: #f5e6f0; --lilac: #8e5cb5; }
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Montserrat', 'Segoe UI', sans-serif; }
+body { background: var(--bg); color: var(--text); line-height: 1.6; }
+header { background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px); padding: 14px 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid #f0dfea; }
+
+/* Изящный логотип */
+.logo { display: inline-flex; flex-direction: column; text-decoration: none; group; }
+.logo-main { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 29px; font-weight: 700; color: var(--text); letter-spacing: 0.8px; line-height: 1; display: flex; align-items: center; gap: 6px; }
+.logo-spark { color: var(--accent); font-size: 16px; }
+.logo-main span { font-style: italic; background: linear-gradient(135deg, #c45b90, #8e5cb5); -webkit-background-clip: text; -webkit-text-fill-color: transparent; padding-right: 2px; }
+.logo-sub { font-size: 9px; text-transform: uppercase; letter-spacing: 3.2px; color: var(--muted); margin-top: 3px; font-weight: 600; }
+
+.btn-top { background: linear-gradient(135deg, #c45b90, #9b64bd); color: #fff; border: none; padding: 10px 20px; border-radius: 10px; font-weight: 600; cursor: pointer; text-decoration: none; font-size: 14px; transition: 0.2s; }
+.btn-top:hover { opacity: 0.9; transform: translateY(-1px); }
+.hero { padding: 70px 5%; text-align: center; background: linear-gradient(180deg, #f8e8f2 0%, #fdf7fa 100%); border-bottom: 1px solid #f0dfea; }
+.badge { display: inline-block; background: var(--white); color: var(--lilac); padding: 6px 16px; border-radius: 20px; font-size: 13px; font-weight: 600; margin-bottom: 16px; border: 1px solid #ead4e4; }
+.hero h1 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 44px; font-weight: 700; max-width: 740px; margin: 0 auto 14px; color: var(--text); line-height: 1.15; }
+.hero p { color: var(--muted); max-width: 600px; margin: 0 auto 28px; font-size: 15px; }
+.hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.btn-outline { background: var(--white); color: var(--accent-dark); border: 1px solid #e2c6d8; padding: 12px 24px; border-radius: 10px; font-weight: 600; text-decoration: none; font-size: 15px; }
+.btn-main { background: linear-gradient(135deg, #c45b90, #9b64bd); color: #fff; border: none; padding: 13px 26px; border-radius: 10px; font-weight: 600; cursor: pointer; font-size: 15px; text-decoration: none; box-shadow: 0 4px 14px rgba(196, 91, 144, 0.25); }
+.btn-main:hover { opacity: 0.92; transform: translateY(-1px); }
+.section { padding: 55px 5%; max-width: 1050px; margin: 0 auto; }
+.sec-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 34px; font-weight: 700; margin-bottom: 8px; text-align: center; }
+.sec-sub { color: var(--muted); text-align: center; margin-bottom: 32px; font-size: 15px; }
+.price-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
+.price-card { background: var(--white); padding: 24px; border-radius: 16px; border: 1px solid #f0dfea; box-shadow: 0 4px 20px rgba(158, 63, 112, 0.04); }
+.price-card h3 { color: var(--accent-dark); font-size: 18px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--soft); }
+.p-row { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px dashed #f0dfea; font-size: 14px; }
+.p-row:last-child { border-bottom: none; }
+.p-val { font-weight: 700; white-space: nowrap; color: var(--lilac); }
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 20px; }
+.f-box { background: var(--white); padding: 20px; border-radius: 14px; border: 1px solid #f0dfea; text-align: center; }
+.f-box h4 { margin-bottom: 6px; font-size: 16px; color: var(--accent-dark); }
+.f-box p { font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+<a href="#" class="logo">
+    <div class="logo-main"><span class="logo-spark">✦</span> Анн <span>Бьюти</span></div>
+    <span class="logo-sub">studio & beauty</span>
+</a>
+<div style="font-size:13px; color:#7d6876;">Балашиха, ул. Дмитриева, 6 • 10:00–20:00</div>
+<button class="btn-top" onclick="openModal('Запись в салон')">Записаться</button>
+</header>
+<div class="hero">
+<div class="badge">★ Рейтинг 4.8 на Яндекс.Картах • Алексеевская роща</div>
+<h1>Уютный салон красоты рядом с домом в Алексеевской роще</h1>
+<p>Стрижки и окрашивание, маникюр с укреплением, оформление бровей и ресниц. Работаем ежедневно с 10:00 до 20:00 — можно приходить с детьми и питомцами.</p>
+<div class="hero-btns">
+<button class="btn-main" onclick="openModal('Онлайн-запись')">Записаться к мастеру</button>
+<a href="#prices" class="btn-outline">Посмотреть прайс</a>
+</div>
+</div>
+<div class="section" id="prices">
+<h2 class="sec-title">Услуги и реальные цены</h2>
+<p class="sec-sub">Честный прайс без скрытых доплат — выберите услугу и запишитесь на удобное время</p>
+<div class="price-grid">
+<div class="price-card">
+<h3>Ногтевой сервис</h3>
+<div class="p-row"><span>Маникюр без покрытия</span><span class="p-val">700 ₽</span></div>
+<div class="p-row"><span>Выравнивание базой</span><span class="p-val">1 500 ₽</span></div>
+<div class="p-row"><span>Комплекс MINIMUM (снятие, комби, гель, однотон)</span><span class="p-val">2 500 ₽</span></div>
+<div class="p-row"><span>Комплекс MAXIMUM (ремонт, поднятие, покрытие)</span><span class="p-val">3 000 ₽</span></div>
+<div class="p-row"><span>Коррекция нарощенных ногтей</span><span class="p-val">3 200 ₽</span></div>
+<div class="p-row"><span>Дизайн ногтей / лечебный лак</span><span class="p-val">от 100 ₽</span></div>
+</div>
+<div class="price-card">
+<h3>Парикмахерский зал</h3>
+<div class="p-row"><span>Мужская стрижка</span><span class="p-val">400 – 700 ₽</span></div>
+<div class="p-row"><span>Женская стрижка</span><span class="p-val">800 – 1 200 ₽</span></div>
+<div class="p-row"><span>Укладка и уход за волосами</span><span class="p-val">по записи</span></div>
+<div class="p-row"><span>Окрашивание и тонирование</span><span class="p-val">по записи</span></div>
+</div>
+<div class="price-card">
+<h3>Брови, ресницы и уход</h3>
+<div class="p-row"><span>Коррекция и окрашивание бровей</span><span class="p-val">по записи</span></div>
+<div class="p-row"><span>Наращивание ресниц</span><span class="p-val">по записи</span></div>
+<div class="p-row"><span>Восковая депиляция</span><span class="p-val">по записи</span></div>
+<div class="p-row"><span>Услуги загара</span><span class="p-val">по записи</span></div>
+</div>
+</div>
+</div>
+<div class="section" style="padding-top:10px;">
+<h2 class="sec-title">Почему нас выбирают жители района</h2>
+<div class="features">
+<div class="f-box"><h4>✂️ Опытные мастера</h4><p>Внимательный подход к каждому гостю и точное попадание в желаемый образ.</p></div>
+<div class="f-box"><h4>🐾 Dog-friendly</h4><p>К нам можно прийти вместе с собакой, а также с детьми.</p></div>
+<div class="f-box"><h4>☕ Комфорт и забота</h4><p>Угощаем чаем и кофе, есть бесплатный Wi-Fi для гостей.</p></div>
+<div class="f-box"><h4>💬 Отзыв клиента</h4><p>«Мастер Анна просто чудо, внимательная, аккуратная с отличным вкусом!»</p></div>
+</div>
+</div>
+<div class="section" style="padding-top:10px;">
+<div style="background:linear-gradient(135deg, #f9ebf4, #f2e8fa); padding:32px; border-radius:18px; border:1px solid #ead4e4; text-align:center;">
+<h2 style="margin-bottom:10px;">Ждём вас в «Анн Бьюти»</h2>
+<p style="color:#7d6876; margin-bottom:16px;">г. Балашиха, кв-л Алексеевская роща, ул. Дмитриева, 6 • Ежедневно с 10:00 до 20:00</p>
+<p style="font-weight:700; font-size:18px; margin-bottom:18px; color:#9e3f70;">📞 +7 (916) 384-42-74  •  +7 (977) 658-84-97</p>
+<button class="btn-main" onclick="openModal('Запись со страницы контактов')">Оставить заявку на звонок</button>
+</div>
+</div>
+<footer style="text-align:center; padding:24px; color:#7d6876; font-size:12px; border-top:1px solid #f0dfea;">
+© 2026 Салон красоты «Анн Бьюти» • Балашиха, ул. Дмитриева, 6 • Демо-макет сайта
+</footer>
+<div id="modal" style="display:none; position:fixed; inset:0; background:rgba(46, 32, 43, 0.6); z-index:200; justify-content:center; align-items:center; padding:20px;">
+<div style="background:#fff; padding:26px; border-radius:18px; width:100%; max-width:400px; border:1px solid #f0dfea;">
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+<h3 id="m-title" style="color:#9e3f70;">Запись в салон</h3>
+<button onclick="closeModal()" style="background:none; border:none; font-size:24px; cursor:pointer; color:#7d6876;">×</button>
+</div>
+<input type="text" id="u-name" placeholder="Ваше имя" style="width:100%; padding:11px; margin-bottom:10px; border:1px solid #e6d2df; border-radius:8px;">
+<input type="tel" id="u-phone" placeholder="Ваш телефон (+7...)" style="width:100%; padding:11px; margin-bottom:10px; border:1px solid #e6d2df; border-radius:8px;">
+<select id="u-service" style="width:100%; padding:11px; margin-bottom:12px; border:1px solid #e6d2df; border-radius:8px;">
+<option>Маникюр / покрытие</option>
+<option>Женская стрижка / окрашивание</option>
+<option>Мужская стрижка</option>
+<option>Брови / ресницы</option>
+</select>
+<label style="font-size:11px; color:#7d6876; display:block; margin-bottom:14px;">
+<input type="checkbox" checked> Согласен на обработку персональных данных (152-ФЗ)
+</label>
+<button class="btn-main" style="width:100%;" onclick="sendForm()">Записаться</button>
+</div>
+</div>
+<script>
+function openModal(t) { document.getElementById('m-title').innerText = t; document.getElementById('modal').style.display = 'flex'; }
+function closeModal() { document.getElementById('modal').style.display = 'none'; }
+function sendForm() {
+  let n = document.getElementById('u-name').value;
+  let p = document.getElementById('u-phone').value;
+  let s = document.getElementById('u-service').value;
+  if(!n || !p) { alert('Укажите имя и телефон!'); return; }
+  alert('Спасибо, ' + n + '! Вы записаны на услугу «' + s + '». Администратор «Анн Бьюти» свяжется с вами по номеру ' + p);
+  closeModal();
+}
+</script>
+</body>
+</html>
